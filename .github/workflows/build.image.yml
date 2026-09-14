@@ -11,7 +11,7 @@ permissions:
 
 env:
   # 이미지를 올릴 경로: ghcr.io/github아이디/레포이름 (모두 소문자여야 함!)
-  IMAGE_NAME: ghcr.io/${{ github.repository_owner }}/gateway-repo
+  IMAGE_NAME: ghcr.io/${{ github.repository_owner }}/gateway
 
 jobs:
   build-and-push:
@@ -54,12 +54,12 @@ jobs:
           push: true
           tags: ${{ env.IMAGE_NAME }}:latest
 
-      # 6. deploy-repo에 신호 보내기 (Secret: GITOPS_TOKEN 필요)
+      # 6. deploy에 신호 보내기 (Secret: GITOPS_TOKEN 필요)
       - name: Trigger Deploy Repo
         if: success()
         uses: peter-evans/repository-dispatch@v3
         with:
           token: ${{ secrets.GITOPS_TOKEN }}
-          repository: final-project-gilmok/deploy-repo
+          repository: GilmokHub/deploy
           event-type: update-image
           client-payload: '{"image_tag": "latest", "image_url": "${{ env.IMAGE_NAME }}", "service_name": "gateway-server"}'
