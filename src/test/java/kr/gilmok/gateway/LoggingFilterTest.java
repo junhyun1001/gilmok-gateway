@@ -29,6 +29,9 @@ class LoggingFilterTest {
     private RequestLogRepository requestLogRepository; // 가짜 저장소
 
     @Mock
+    private io.micrometer.tracing.Tracer tracer; // 가짜 트레이서
+
+    @Mock
     private GatewayFilterChain chain; // 가짜 체인
 
     @InjectMocks
